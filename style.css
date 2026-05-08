@@ -1,0 +1,382 @@
+/* Reset y configuración base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffeef5 0%, #fff1f8 50%, #f8e8ff 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Pantallas */
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.screen.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pétalos flotantes de fondo */
+.floating-petals {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.petal {
+    position: absolute;
+    font-size: 20px;
+    animation: float 15s infinite linear;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Corazones flotantes */
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.heart-float {
+    position: absolute;
+    font-size: 18px;
+    animation: heartFloat 8s infinite linear;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(100vh) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) scale(1.5) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* SOBRE MÁS GRANDE */
+.envelope {
+    cursor: pointer;
+    perspective: 1000px;
+    position: relative;
+    width: 450px;  /* ← AUMENTADO */
+    height: 300px; /* ← AUMENTADO */
+    max-width: 95vw;
+    max-height: 80vh;
+}
+
+.envelope-front {
+    background: linear-gradient(145deg, #ffccd5, #ff99cc);
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;  /* ← Bordes más redondeados */
+    box-shadow: 
+        0 30px 60px rgba(255, 182, 193, 0.5),  /* ← Sombra más grande */
+        inset 0 1px 0 rgba(255,255,255,0.6),
+        0 0 30px rgba(255, 182, 193, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);  /* ← Transición más lenta */
+    transform-style: preserve-3d;
+}
+
+.envelope-front::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;  /* ← Más grueso */
+    background: linear-gradient(90deg, #ff6b9d, #ffb3d1, #ff6b9d);
+    border-radius: 20px 20px 0 0;
+}
+
+.heart {
+    font-size: 4.5rem;  /* ← Corazón más grande */
+    margin-bottom: 15px;
+    animation: pulse 2s infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.8));
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.envelope h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;  /* ← Texto más grande */
+    color: #d63384;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #ff69b4;
+    font-size: 1.3rem;  /* ← Más grande */
+    font-weight: 300;
+    text-align: center;
+    max-width: 80%;
+}
+
+/* Animación de apertura del sobre */
+.envelope.open .envelope-front {
+    transform: rotateX(-150deg);
+}
+
+/* Contenedor de mensajes */
+.message-container {
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+}
+
+.message-card {
+    background: linear-gradient(145deg, #fff5f7, #ffe4e6);
+    border-radius: 25px;
+    padding: 40px 30px;
+    box-shadow: 
+        0 25px 50px rgba(255, 182, 193, 0.4),
+        inset 0 1px 0 rgba(255,255,255,0.8),
+        0 0 30px rgba(255, 182, 193, 0.2);
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.message-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: rotate(45deg);
+    transition: all 0.6s;
+}
+
+.message-card.fade-in::before {
+    animation: shine 2s ease-out;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.message-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #d63384;
+    line-height: 1.4;
+    max-width: 90%;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.message-text.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Botón continuar */
+.continue-btn, .restart-btn {
+    background: linear-gradient(145deg, #ff6b9d, #ff99cc);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 
+        0 10px 25px rgba(255, 107, 157, 0.4),
+        0 0 20px rgba(255, 107, 157, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.continue-btn:hover, .restart-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 15px 35px rgba(255, 107, 157, 0.5),
+        0 0 30px rgba(255, 107, 157, 0.4);
+}
+
+/* PANTALLA FINAL SIMPLIFICADA */
+.final-container {
+    text-align: center;
+    max-width: 600px;
+    width: 95%;
+    padding: 20px;
+}
+
+.final-header {
+    margin-bottom: 40px;
+}
+
+.final-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 5rem;  /* ← MUY GRANDE */
+    background: linear-gradient(45deg, #d63384, #ff6b9d, #ff99cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    text-shadow: 0 10px 25px rgba(255, 107, 157, 0.4);
+    line-height: 1;
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+.final-heart {
+    font-size: 4rem;
+    animation: bounce 2s infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 182, 193, 0.8));
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-8px); }
+}
+
+/* CONTENEDOR DE 4 IMÁGENES */
+.final-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+    max-width: 800px;
+    width: 100%;
+}
+
+.final-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.2),
+        0 0 30px rgba(255, 182, 193, 0.3);
+    border: 6px solid #ffccd5;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.final-image:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 
+        0 30px 60px rgba(0,0,0,0.3),
+        0 0 40px rgba(255, 182, 193, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .envelope {
+        width: 380px;
+        height: 250px;
+    }
+    
+    .envelope h1 {
+        font-size: 2.5rem;
+    }
+    
+    .final-title {
+        font-size: 4rem;
+    }
+    
+    .final-heart {
+        font-size: 3rem;
+    }
+    
+    .final-images {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .final-image {
+        height: 160px;
+    }
+}
+
+@media (max-width: 480px) {
+    .envelope {
+        width: 320px;
+        height: 220px;
+    }
+    
+    .envelope h1 {
+        font-size: 2.2rem;
+    }
+    
+    .final-title {
+        font-size: 3.2rem;
+    }
+    
+    .final-images {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .final-image {
+        height: 180px;
+    }
+}
+
+@keyframes glow {
+    0%, 100% { 
+        text-shadow: 0 10px 25px rgba(255, 107, 157, 0.4),
+                     0 0 20px rgba(255, 182, 193, 0.3); 
+    }
+    50% { 
+        text-shadow: 0 15px 35px rgba(255, 107, 157, 0.6),
+                     0 0 40px rgba(255, 182, 193, 0.6); 
+    }
+}

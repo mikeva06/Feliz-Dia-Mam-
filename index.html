@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Feliz Día de la Madre ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Fondo de pétalos flotantes -->
+    <div class="floating-petals"></div>
+    
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- Pantalla inicial con el sobre GRANDE -->
+        <div id="initial-screen" class="screen active">
+            <div class="envelope" id="envelope">
+                <div class="envelope-front">
+                    <div class="heart">💖</div>
+                    <h1>Para Mamá</h1>
+                    <p class="subtitle">Haz clic para abrir tu sorpresa</p>
+                </div>
+                <div class="envelope-back"></div>
+                <div class="envelope-flap"></div>
+            </div>
+        </div>
+
+        <!-- Pantalla de mensajes -->
+        <div id="messages-screen" class="screen">
+            <div class="message-container">
+                <div class="message-card" id="message-card">
+                    <!-- Los mensajes se insertarán aquí dinámicamente -->
+                </div>
+                <button id="continue-btn" class="continue-btn">Continuar 💕</button>
+            </div>
+        </div>
+
+        <!-- Pantalla final SIMPLIFICADA con 4 imágenes -->
+        <div id="final-screen" class="screen">
+            <div class="final-container">
+                <!-- TÍTULO SIMPLE -->
+                <div class="final-header">
+                    <h2 class="final-title">FELIZ DÍA MAMÁ</h2>
+                    <div class="final-heart">💖</div>
+                </div>
+                
+                <!-- CONTENEDOR PARA 4 IMÁGENES -->
+                <!-- Reemplaza las rutas de las imágenes con tus fotos -->
+                <div class="final-images">
+                    <img src="imagenes_mama/imagen1.jpeg" alt="Momento 1" class="final-image">
+                    <img src="imagenes_mama/imagen2.jpeg" alt="Momento 2" class="final-image">
+                    <img src="imagenes_mama/imagen3.jpeg" alt="Momento 3" class="final-image">
+                    <img src="imagenes_mama/imagen4.jpeg" alt="Momento 4" class="final-image">
+                </div>
+                
+                <button id="restart-btn" class="restart-btn">Ver de nuevo ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
